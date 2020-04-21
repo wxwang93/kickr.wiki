@@ -35,7 +35,7 @@ A User has many photos. A User has many albums. A User has many comments.
 |----------|:----------:|--------------------------:|
 | desc.    | string     |                           | 
 |----------|:----------:|--------------------------:|
-| tags     | ?? []      |                           | 
+| tag_is   | integer    |                           | 
 |----------|:----------:|--------------------------:|
 | created@ | datetime   | not null                  | 
 |----------|:----------:|--------------------------:|
@@ -146,7 +146,7 @@ end<br>
 # class Tag
     has_many :photos,
      class_name: :Photo,
-     foreign_key: :tags
+     foreign_key: :tag_id
 end
 
 
