@@ -1,19 +1,13 @@
 # users
 
 | col      |  data_type | detail                    |
-|----------|:----------:|--------------------------:|
+|----------|------------|---------------------------|
 | id       | integer    | not null, primary key     | 
-|----------|:----------:|--------------------------:|
 | username | string     | not null, indexed, unique | 
-|----------|:----------:|--------------------------:|
 | email    | string     | not null, indexed, unique | 
-|----------|:----------:|--------------------------:|
 | pw_digest| string     | not null                  | 
-|----------|:----------:|--------------------------:|
 | sess_tok | string     | not null, indexed, unique | 
-|----------|:----------:|--------------------------:|
 | created@ | datetime   | not null                  | 
-|----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
 * A User has many photos. A User has many albums. A User has many comments.
@@ -22,21 +16,14 @@
 # photos
 
 | col      |  data_type | detail                    |
-|----------|:----------:|--------------------------:|
+|----------|------------|---------------------------|
 | title    | string     | detail                    |
-|----------|:----------:|--------------------------:|
 | id       | integer    | not null, primary key     | 
-|----------|:----------:|--------------------------:|
 | img_url  | string     | not null                  | 
-|----------|:----------:|--------------------------:|
 | album_id | integer    | indexed, f-key            | 
-|----------|:----------:|--------------------------:|
 | user_id  | integer    | not null, indexed, f-key  | 
-|----------|:----------:|--------------------------:|
 | desc.    | string     |                           | 
-|----------|:----------:|--------------------------:|
 | created@ | datetime   | not null                  | 
-|----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
 * A photo belongs to a User. A photo has many comments. A photo has many tags.
@@ -44,15 +31,11 @@
 # albums
 
 | col      |  data_type | detail                    |
-|----------|:----------:|--------------------------:|
+|----------|------------|---------------------------|
 | id       | integer    | not null, primary key     | 
-|----------|:----------:|--------------------------:|
 | user_id  | integer    | not null, indexed, f-key  | 
-|----------|:----------:|--------------------------:|
 | descript | string     |                           | 
-|----------|:----------:|--------------------------:|
 | created@ | datetime   | not null                  | 
-|----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
 * An Album belongs to a User. An Album has many Photos.
@@ -60,17 +43,12 @@
 # comments
 
 | col      |  data_type | detail                    |
-|----------|:----------:|--------------------------:|
+|----------|------------|---------------------------|
 | id       | integer    | not null, primary key     | 
-|----------|:----------:|--------------------------:|
 | user_id  | integer    | not null, indexed, f-key  | 
-|----------|:----------:|--------------------------:|
 | photo_id | integer    | not null, indexed, f-key  | 
-|----------|:----------:|--------------------------:|
 | body     | string     | not null                  |
-|----------|:----------:|--------------------------:|
 | created@ | datetime   | not null                  | 
-|----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
 * A Comment belongs to a User. A Comment belongs to a Photo.
@@ -78,13 +56,13 @@
 # joins_photos_albums
 
 | col      |  data_type | detail                    |
-|----------|:----------:|--------------------------:|
+|----------|------------|---------------------------|
 | album_id | integer    | not null, f-key           | 
-|----------|:----------:|--------------------------:|
 | photo_id | integer    | not null, indexed, f-key  | 
-|----------|:----------:|--------------------------:|
 
-# class User
+## Associations Draft
+
+### class User
    has_many :photos,<br>
      class_name: :Photo,<br>
      foreign_key: :user_id<br>
@@ -98,7 +76,7 @@
      foreign_key: :user_id<br>
 end<br>
 <br>
-# class Photo
+### class Photo
 
    belongs_to :user,<br>
      class_name: :User,<br>
@@ -114,7 +92,7 @@ end<br>
 <br>
 end<br>
 
-# class Album
+### class Album
    belongs_to :user,<br>
      class_name: :User,<br>
      foreign_key: :user_id<br>
@@ -124,7 +102,7 @@ end<br>
      foreign_key: :album_id<br>
 end<br>
 
-# class Comment
+### class Comment
    belongs_to :user,<br>
      class_name: :User,<br>
      foreign_key: :user_id<br>
