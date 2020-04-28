@@ -34,8 +34,8 @@ The following routes defined in App will render main components:
   * PhotoForm
 * /albums/new
   * AlbumForm
-* users/:userId/albums/:albumId
+* /users/:userId/albums/:albumId
   * AlbumShow
-* users/:userId/albums/:albumId/edit
+* /users/:userId/albums/:albumId/edit
   * AlbumForm
 
