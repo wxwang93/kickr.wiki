@@ -5,7 +5,7 @@ Welcome to the kickr wiki!
 [Kickr Heroku]() -in construction
 
 + [MVP list](mvp-list)
-+ [Schema](schema)
++ [Schema draft](schema-draft)
 + [Routes](routes)
 + [Sample State](sample-state)
 + [Component Hierarchy](component-hierarchy)
