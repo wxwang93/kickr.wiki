@@ -1,6 +1,6 @@
 # users
 
-| col      |  data-type | detail                    |
+| col      |  data_type | detail                    |
 |----------|:----------:|--------------------------:|
 | id       | integer    | not null, primary key     | 
 |----------|:----------:|--------------------------:|
@@ -21,7 +21,7 @@
 
 # photos
 
-| col      |  data-type | detail                    |
+| col      |  data_type | detail                    |
 |----------|:----------:|--------------------------:|
 | title    | string     | detail                    |
 |----------|:----------:|--------------------------:|
@@ -43,7 +43,7 @@
 
 # albums
 
-| col      |  data-type | detail                    |
+| col      |  data_type | detail                    |
 |----------|:----------:|--------------------------:|
 | id       | integer    | not null, primary key     | 
 |----------|:----------:|--------------------------:|
@@ -59,7 +59,7 @@
 
 # comments
 
-| col      |  data-type | detail                    |
+| col      |  data_type | detail                    |
 |----------|:----------:|--------------------------:|
 | id       | integer    | not null, primary key     | 
 |----------|:----------:|--------------------------:|
@@ -77,7 +77,7 @@
 
 # joins_photos_albums
 
-| col      |  data-type | detail                    |
+| col      |  data_type | detail                    |
 |----------|:----------:|--------------------------:|
 | album_id | integer    | not null, f-key           | 
 |----------|:----------:|--------------------------:|
