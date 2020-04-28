@@ -1,4 +1,4 @@
-# Users
+# users
 
 | col      |  data-type | detail                    |
 |----------|:----------:|--------------------------:|
@@ -16,10 +16,10 @@
 |----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
-A User has many photos. A User has many albums. A User has many comments.
+* A User has many photos. A User has many albums. A User has many comments.
 
 
-# Photos
+# photos
 
 | col      |  data-type | detail                    |
 |----------|:----------:|--------------------------:|
@@ -41,9 +41,9 @@ A User has many photos. A User has many albums. A User has many comments.
 |----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
-A photo belongs to a User. A photo has many comments. A photo has many tags.
+* A photo belongs to a User. A photo has many comments. A photo has many tags.
 
-# Albums
+# albums
 
 | col      |  data-type | detail                    |
 |----------|:----------:|--------------------------:|
@@ -57,9 +57,9 @@ A photo belongs to a User. A photo has many comments. A photo has many tags.
 |----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
-An Album belongs to a User. An Album has many Photos.
+* An Album belongs to a User. An Album has many Photos.
 
-# Comments
+# comments
 
 | col      |  data-type | detail                    |
 |----------|:----------:|--------------------------:|
@@ -75,20 +75,16 @@ An Album belongs to a User. An Album has many Photos.
 |----------|:----------:|--------------------------:|
 | updated@ | datetime   | not null                  | 
 
-A Comment belongs to a User. A Comment belongs to a Photo.
+* A Comment belongs to a User. A Comment belongs to a Photo.
 
-# Tags
+# joins_photos_albums
 
 | col      |  data-type | detail                    |
 |----------|:----------:|--------------------------:|
-| id       | integer    | not null, primary key     | 
+| album_id | integer    | not null, f-key           | 
 |----------|:----------:|--------------------------:|
 | photo_id | integer    | not null, indexed, f-key  | 
 |----------|:----------:|--------------------------:|
-| title    | string     | not null                  |
-
-A tag has many photos.
-
 
 # class User
    has_many :photos,<br>
@@ -118,9 +114,6 @@ end<br>
      class_name: :Comment,<br>
      foreign_key: :photo_id<br>
 <br>
-   has_many :tags,<br>
-     class_name: :Tag,<br>
-     foreign_key: :photo_id<br>
 end<br>
 
 # class Album
@@ -142,13 +135,3 @@ end<br>
      class_name: :Photo,<br>
      foreign_key: :photo_id<br>
 end<br>
-
-# class Tag
-    has_many :photos,
-     class_name: :Photo,
-     foreign_key: :tag_id
-end
-
-
-
-
