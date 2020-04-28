@@ -12,7 +12,7 @@ Kickr, a Flickr clone, is a photo-sharing application that allows users to publi
 # 4. Albums (5/4/2020, 2 days)
    * Logged in users can create albums
    * Users can view albums and click on them to see photos of the albums
-   * Logged in users can edit their albums
+   * Logged in users can edit and delete their albums
 # 5. Profile (5/5/2020, 1 day)
    * Users have a profile with their photos and albums
 # 6. Search Photos/Albums (5/6/2020, 1 day)
