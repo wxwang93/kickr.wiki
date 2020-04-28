@@ -1,35 +1,36 @@
-{
-  entities: {
+
+  {
+   entities: {
     photos: {
       1: {
         id: 1,
-        title: "---",
-        desc: "---",
+        title: "sun",
+        desc: "bright light",
         userID: 11,
       },
       2: {
         id: 2,
-        title: "---",
-        desc: "---",
+        title: "moon",
+        desc: "wax and wane",
         authorId: 25,
       },
       3: {
         id: 3,
-        title: "---",
-        desc: "---",
+        title: "star",
+        desc: "shining so far",
         userID: 11,
       }
     },
     users: {
       11: {
         id: 11,
-        username: "---",
+        username: "Dr.Cheese",
         photos: [1, 3],
         albums: [43, 35]        
       },
       25: {
         id: 25,
-        username: "---",
+        username: "LemmenyWinks",
         photos: [2],
         albums: [54, 31]
       }
@@ -47,6 +48,20 @@
         userId: 25,
         photoId: 3,
       },
+    },
+    albums: {
+      2: {
+        userId: 11,
+        photos: [4, 5, 20]
+      },
+      4: {
+        userId: 25,
+        photos: [66, 64, 20],
+      },
+      6: {
+        userId: 25,
+        photos: [23, 8],
+      },
     }
   },
   ui: {
@@ -56,4 +71,6 @@
     login: ["Incorrect username/password combination"],
   },
   session: { currentUserId: 25 }
+}
+
 }
