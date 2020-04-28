@@ -2,8 +2,8 @@ Components are organized like so:
 
 * Root
   * App
-    * NavBar (search bar
-    * Main Component(photo index if signed in, if not then photo greeting)
+    * NavBar (Links: Explore, You) (Icons: upload and account)
+    * Main Component(Explore if signed in, if not then splash)
     * Footer
 
 The following routes defined in App will render main components:
@@ -19,8 +19,11 @@ The following routes defined in App will render main components:
    * PhotoIndexItem
 * /users/:userId
   * ProfileComponent
-  * PhotoIndex
+  * PhotoIndex (Photostream)
     * PhotoIndexItem(only ones with corresponding userId)
+* /users/:userId/albums
+  * AlbumIndex (Albums)
+    * AlbumIndexItem(only ones with corresponding userId)
 * /photos/new
   * PhotoForm
 * /photos/:photoId
@@ -31,8 +34,8 @@ The following routes defined in App will render main components:
   * PhotoForm
 * /albums/new
   * AlbumForm
-* /albums/:photoId
+* users/:userId/albums/:albumId
   * AlbumShow
-* /albums/:photoId/edit
+* users/:userId/albums/:albumId/edit
   * AlbumForm
 
